@@ -1,0 +1,37 @@
+module calculator_module {
+
+    interface Calculator {
+        long add(in long a , in long b);
+        long subtract(in long a, in long b);
+        long multiply(in long a, in long b);
+        long divide(in long a, in long b);
+        oneway void shutdown(); 
+    };
+};
+
+
+idlj -fall calculator.idl
+
+/*
+ * Assignment 2 - CORBA Calculator | IDL Interface
+ * NOTE: Requires JDK 8 (CORBA removed in JDK 11+)
+ *
+ * BUILD & RUN STEPS:
+ *
+ * Step 1: Generate Java stubs from IDL (from asg2/ folder)
+ *    cd asg2
+ *    idlj -fall calculator.idl
+ *
+ * Step 2: Compile all files (from parent directory containing 'asg2/')
+ *    cd ..
+ *    javac asg2/calculator_module/*.java asg2/server/*.java asg2/client/*.java
+ *
+ * Step 3: Start CORBA Naming Service (Terminal 1)
+ *    orbd -ORBInitialPort 1050 -ORBInitialHost localhost
+ *
+ * Step 4: Start Server (Terminal 2)
+ *    java asg2.server.CalculatorServer -ORBInitialPort 1050 -ORBInitialHost localhost
+ *
+ * Step 5: Run Client (Terminal 3)
+ *    java asg2.client.CalculatorClient -ORBInitialPort 1050 -ORBInitialHost localhost
+ */
